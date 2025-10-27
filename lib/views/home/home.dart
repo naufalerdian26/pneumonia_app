@@ -74,13 +74,6 @@ class _HomeState extends State<Home> {
 
         return Container(
           decoration: BoxDecoration(
-            // gradient: LinearGradient(
-            //   begin: Alignment.topCenter,
-            //   end: Alignment.center,
-            //   colors: isDark
-            //       ? const [Colors.blue, Colors.black]
-            //       : const [Colors.blue, Colors.white],
-            // ),
             color: isDark ? Colors.black : Colors.white,
           ),
           child: Scaffold(

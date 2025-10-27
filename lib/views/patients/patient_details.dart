@@ -4,7 +4,6 @@ import 'package:pneumonia_project/custom/custom_checkbox.dart';
 import 'package:pneumonia_project/custom/custom_date_picker.dart';
 import 'package:pneumonia_project/custom/custom_drop_down.dart';
 import 'package:pneumonia_project/custom/custom_form_field.dart';
-import 'package:pneumonia_project/custom/custom_text.dart';
 import 'package:pneumonia_project/custom/custom_title_diagnosis.dart';
 
 class PatientDetails extends StatefulWidget {
@@ -38,7 +37,6 @@ class PatientDetails extends StatefulWidget {
 }
 
 class PatientDetailsState extends State<PatientDetails> {
-  // controller input
   final TextEditingController suhuController = TextEditingController();
   final TextEditingController waktuController = TextEditingController();
   final TextEditingController nadiController = TextEditingController();
@@ -79,7 +77,6 @@ class PatientDetailsState extends State<PatientDetails> {
     };
   }
 
-  // dropdown & checkbox
   String? _selectedMetodePengukuran;
   String? _selectedPolaNapas;
   String? _selectedDahak;
@@ -87,9 +84,7 @@ class PatientDetailsState extends State<PatientDetails> {
   String? _selectedPerangkat;
   bool _oksigen = false;
   bool _dirawatRS = false;
-  bool _showKetentuan = false;
 
-  // list data statis
   final List<String> metodePengukuran = [
     'Aksila',
     'Oral',
@@ -141,7 +136,6 @@ class PatientDetailsState extends State<PatientDetails> {
       spacing: 24.h,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Informasi Pasien
         customFormfield("ID", widget.id, context),
         customFormfield("Nama", widget.nama, context),
         customFormfield("Tempat Lahir", widget.tempatLahir, context),
@@ -179,7 +173,6 @@ class PatientDetailsState extends State<PatientDetails> {
         if (!widget.isHistory) ...[
           SizedBox(height: 80.h),
 
-          /// ================= GEJALA =================
           customTitleDiagnosis(
             context,
             'Subjektif - Gejala',
@@ -198,7 +191,6 @@ class PatientDetailsState extends State<PatientDetails> {
 
           SizedBox(height: 80.h),
 
-          /// ================= TANDA VITAL =================
           customTitleDiagnosis(
             context,
             'Objektif - Tanda Vital',
@@ -338,7 +330,6 @@ class PatientDetailsState extends State<PatientDetails> {
 
           SizedBox(height: 80.h),
 
-          /// ================= OKSIGENASI =================
           customTitleDiagnosis(
             context,
             'Oksigenasi',
@@ -374,7 +365,6 @@ class PatientDetailsState extends State<PatientDetails> {
 
           SizedBox(height: 80.h),
 
-          /// ================= RIWAYAT =================
           customTitleDiagnosis(context, 'Riwayat', 'Komorbid dan rawat RS'),
           customFormfield(
             "Penyakit/Komorbid",
@@ -391,7 +381,6 @@ class PatientDetailsState extends State<PatientDetails> {
 
           SizedBox(height: 80.h),
 
-          /// ================= TERAPI =================
           customTitleDiagnosis(
             context,
             'Terapi & Rencana',

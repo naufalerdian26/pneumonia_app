@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 class Examination {
   final String id;
   final DateTime createdAt;

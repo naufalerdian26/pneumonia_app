@@ -25,8 +25,8 @@ Widget customTitleDiagnosis(
             text: '$subtitle\n',
             style: TextStyle(
               fontSize: 40.sp,
-              color: textTheme.bodyMedium?.color?.withOpacity(
-                0.8,
+              color: textTheme.bodyMedium?.color?.withValues(
+                alpha: 0.8,
               ), // sedikit lebih lembut
             ),
           ),

@@ -1,19 +1,13 @@
-// ignore_for_file: use_build_context_synchronously
-
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pneumonia_project/custom/custom_icon.dart';
-import 'package:pneumonia_project/models/users/examination.dart';
 import 'package:pneumonia_project/views/patients/diagnosis.dart';
 import 'package:pneumonia_project/views/patients/pdf_generator.dart';
 import 'package:printing/printing.dart';
 import 'package:provider/provider.dart';
-
 import 'package:pneumonia_project/custom/custom_bottom_sheet.dart';
-
-import '../../custom/custom_alert_dialog.dart';
 import '../../custom/custom_textfield.dart';
 import '../../viewmodels/patientviewmodel/patients_viewmodel.dart';
 
@@ -27,7 +21,7 @@ class Patient extends StatefulWidget {
 class _PatientState extends State<Patient> {
   late TextEditingController _searchController;
 
-  Timer? _debounce; // untuk menunda pencarian biar tidak terlalu sering
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -35,12 +29,10 @@ class _PatientState extends State<Patient> {
 
     _searchController = TextEditingController();
 
-    // Panggil fetch pertama kali setelah build
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<PatientsViewmodel>(context, listen: false).fetchPatients();
     });
 
-    // Dengarkan perubahan teks di field pencarian
     _searchController.addListener(() {
       final query = _searchController.text.trim();
 
@@ -219,7 +211,7 @@ class _PatientState extends State<Patient> {
                                     );
                                   },
                                 ),
-                                // Unduh PDF
+
                                 customIcon(
                                   iconColor: Colors.green,
                                   onPressed: () async {
@@ -251,34 +243,6 @@ class _PatientState extends State<Patient> {
                                   icon: Icons.download,
                                   label: "Unduh",
                                 ),
-                                // Hapus pasien
-                                // customIcon(
-                                //   iconColor: Colors.deepOrange,
-                                //   onPressed: () {
-                                //     showDialog(
-                                //       context: context,
-                                //       builder: (_) => CustomAlertDialog(
-                                //         title: "Hapus Data",
-                                //         subtitle:
-                                //             "Tindakan ini akan menghapus data secara permanen. Lanjutkan?",
-                                //         icon: Icons.delete_forever,
-                                //         iconColor: Colors.deepOrange,
-                                //         confirmText: "Hapus",
-                                //         cancelText: "Batal",
-                                //         onConfirm: () async {
-                                //           await patientsVM.deletePatient(
-                                //             patient.id,
-                                //           );
-                                //         },
-                                //         onCancel: () {
-                                //           Navigator.pop(context);
-                                //         },
-                                //       ),
-                                //     );
-                                //   },
-                                //   icon: Icons.delete_forever,
-                                //   label: "Hapus",
-                                // ),
                               ],
                             ),
                           ],

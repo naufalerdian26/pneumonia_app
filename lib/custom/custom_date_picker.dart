@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pneumonia_project/custom/custom_text.dart';
 import 'package:pneumonia_project/custom/custom_textfield.dart';
 
