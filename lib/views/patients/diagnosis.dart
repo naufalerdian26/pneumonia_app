@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import '../../custom/custom_button.dart';
 import '../../models/users/patient.dart';
 import '../../viewmodels/patientviewmodel/predicition_viewmodel.dart';
@@ -194,7 +193,7 @@ class _DiagnosisState extends State<Diagnosis> {
       lostAppetite: data['gejala']['Hilang Nafsu Makan'] ?? false,
       xrayImage: pickedImage!,
       temperature: data['suhu'] ?? 36.8,
-      tempMethod: (data['metode_pengukuran'] ?? 'Oral').toUpperCase(),
+      tempMethod: (data['temp_method'] ?? 'Oral').toUpperCase(),
       measuredAt: DateTime.tryParse(data['waktu_pengukuran']) ?? DateTime.now(),
       respRate: data['rr'] ?? 18,
       heartRate: data['nadi'] ?? 80,

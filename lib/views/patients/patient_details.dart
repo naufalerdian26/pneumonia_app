@@ -55,7 +55,7 @@ class PatientDetailsState extends State<PatientDetails> {
     return {
       'gejala': gejala,
       'suhu': double.tryParse(suhuController.text) ?? 36.8,
-      'metode_pengukuran': _selectedMetodePengukuran,
+      'temp_method': metodePengukuranMap[_selectedMetodePengukuran],
       'waktu_pengukuran': waktuController.text,
       'nadi': int.tryParse(nadiController.text),
       'rr': int.tryParse(rrController.text),
@@ -68,7 +68,7 @@ class PatientDetailsState extends State<PatientDetails> {
       'status_merokok': _selectedPerokok,
       'menggunakan_oksigen': _oksigen,
       'alir_oksigen': double.tryParse(alirOksigenController.text),
-      'perangkat': _selectedPerangkat,
+      'device': perangkatMap[_selectedPerangkat],
       'dirawat_rs': _dirawatRS,
       'tanggal_terapi': terapiTanggalController.text,
       'terapi_pendukung': terapiPendukungController.text,
@@ -91,6 +91,22 @@ class PatientDetailsState extends State<PatientDetails> {
     'Timpanik',
     'Rektal',
   ];
+
+  final Map<String, String> metodePengukuranMap = {
+    'Aksila': 'AXILLARY',
+    'Oral': 'ORAL',
+    'Timpanik': 'TYMPANIC',
+    'Rektal': 'RECTAL',
+  };
+
+  final Map<String, String> perangkatMap = {
+    'Nasal Cannula': 'NASAL_CANNULA',
+    'Simple Face Mask': 'SIMPLE_FACE_MASK',
+    'Non-Rebreathing Mask': 'NRM',
+    'HFNC': 'HFNC',
+    'Ventilator': 'VENTILATOR',
+  };
+
   final List<String> polaNapasItems = [
     'Normal',
     'Takipnea',

@@ -5,7 +5,6 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
 import 'package:pneumonia_project/models/users/patient.dart';
-
 import '../../viewmodels/homeviewmodel/home_viewmodel.dart';
 
 class PdfGenerator extends ChangeNotifier {

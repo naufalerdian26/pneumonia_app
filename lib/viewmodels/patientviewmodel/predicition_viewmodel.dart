@@ -5,7 +5,6 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart';
 // ignore: depend_on_referenced_packages
 import 'package:http_parser/http_parser.dart';
-
 import '../homeviewmodel/home_viewmodel.dart';
 
 class PredictionViewmodel with ChangeNotifier {
@@ -132,7 +131,7 @@ class PredictionViewmodel with ChangeNotifier {
 
       request.files.add(
         await http.MultipartFile.fromPath(
-          'xray', // sesuaikan dengan field backend
+          'xray',
           xrayImage.path,
           filename: basename(xrayImage.path),
           contentType: MediaType('image', _getMimeType(xrayImage)),
